@@ -1,0 +1,32 @@
+[project]
+name = "aastu-gibigubae-planning-api"
+version = "0.1.0"
+description = "AASTU gibi gubae analysis and planning api"
+readme = "README.md"
+authors = [
+    { name = "Abel Mekonen", email = "abelmekonen247@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.169.0",
+    "httpx>=0.29.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+

@@ -1,27 +1,29 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "AASTU Gibi Gubae Planning API"
-    app_version: str = "0.1.0"
-    environment: str = "development"
-    debug: bool = False
+    app_name: str
+    app_version: str
+    environment: str
+    debug: bool
 
     # Database
-    database_url: str = "sqlite:///./dev.db"
+    database_url: str
 
     # SSO
-    sso_base_url: str = "https://aastugibigubae-sso.onrender.com/api/v1"
+    sso_base_url: str
 
     # Auth
-    jwt_secret: str = "change-me"
-    jwt_algorithm: str = "HS256"
-    jwt_expire_minutes: int = 60 * 24
+    session_cookie_name: str
+    session_expire_minutes: int
+    session_cookie_secure: bool
+    session_cookie_samesite: Literal["lax", "strict", "none"]
 
     # CORS
-    web_origin: str = "http://localhost:5173"
+    web_origin: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -31,6 +33,6 @@ class Settings(BaseSettings):
     )
 
 
-@lru_cache()
+@lru_cache
 def get_settings() -> Settings:
     return Settings()

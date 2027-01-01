@@ -9,7 +9,7 @@
 
 ## Conventions
 - Base path `/api/v1`, JSON, camelCase.
-- `Authorization: Bearer <token>` on everything except sign-in.
+- Auth is an opaque session cookie (`gibigubae_session`, HttpOnly, SameSite) sent automatically; everything except sign-in and health requires it. Requests must include credentials, and state-changing requests need CSRF protection.
 - Dates are Gregorian `YYYY-MM-DD`; the web converts to and from the Ethiopian calendar. `year` is the Ethiopian year.
 - Errors are `{code, message}`: 401 not signed in, 403 no permission, 404 not found, 409 conflict, 422 invalid input.
 - Nothing is permanently deleted.

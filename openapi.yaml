@@ -7,7 +7,7 @@ servers:
 - url: http://localhost:8000/api/v1
   description: Local development
 security:
-- bearer: []
+- sessionCookie: []
 paths:
   /health:
     get:
@@ -40,7 +40,7 @@ paths:
               $ref: '#/components/schemas/SignIn'
       responses:
         '200':
-          description: OK
+          description: OK. Sets the opaque HttpOnly session cookie.
           content:
             application/json:
               schema:
@@ -52,6 +52,22 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
       security: []
+      tags:
+      - Auth
+  /auth/sign-out:
+    post:
+      summary: Sign out
+      operationId: postAuthSignOut
+      description: Revokes the current session and clears the session cookie.
+      responses:
+        '204':
+          description: Signed out
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       tags:
       - Auth
   /me:
@@ -576,11 +592,13 @@ paths:
       - Logs
 components:
   securitySchemes:
-    bearer:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
-      description: JWT issued by this API after SSO sign-in.
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: gibigubae_session
+      description: >-
+        Opaque HttpOnly session token issued by this API after SSO sign-in.
+        Creates a server-side session stored in user_sessions; revocable on sign-out.
   schemas:
     Error:
       type: object
@@ -608,11 +626,8 @@ components:
     Session:
       type: object
       required:
-      - token
       - user
       properties:
-        token:
-          type: string
         user:
           $ref: '#/components/schemas/User'
     User:

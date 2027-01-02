@@ -12,7 +12,7 @@
 | FR-AUTH-04 | The backend creates its own application session after successful SSO sign-in. It must not reuse the SSO token as the application session token. |
 | FR-AUTH-05 | The local user stores the stable SSO user ID. |
 | FR-AUTH-06 | The local user stores only SSO fields needed by this application. |
-| FR-AUTH-07 | The backend records the SSO `role` and `admin` classification and derives `isOverallAdministrator` / `is_overall_administrator` from `admin`. |
+| FR-AUTH-07 | The backend derives the boolean `is_admin` (`isAdmin` in the API) from the SSO `admin` classification. SSO `role` is ignored and not stored. |
 | FR-AUTH-08 | The backend supports sign-out by revoking the application session. |
 | FR-SYNC-01 | The system synchronizes users during sign-in and through periodic synchronization of the SSO user directory. |
 | FR-SYNC-02 | Synchronization creates new users, updates existing SSO fields, updates SSO administrative classification, and revokes Overall Administrator status when SSO revokes it. |
@@ -37,7 +37,7 @@
 | FR-AUTHZ-02 | Supported permissions: `READ`, `WRITE`, `APPROVE_PLANS`, `APPROVE_REPORTS`, `ASSIGN_PERMISSIONS`, `UNIT_ALL`, `GLOBAL_ALL`. |
 | FR-AUTHZ-03 | Unit permissions require a `unit_id`; `GLOBAL_ALL` must have a null `unit_id`. |
 | FR-AUTHZ-04 | An Overall Administrator can manage everything across all units and grant or revoke `GLOBAL_ALL`, `UNIT_ALL`, and unit-scoped permissions. |
-| FR-AUTHZ-05 | An Overall Administrator is any user whose SSO `admin` value is `sub_admin`, `admin`, or `super_admin` (all receive the same Overall Administrator authority). `CONFIRMED` |
+| FR-AUTHZ-05 | An Overall Administrator is any user whose SSO `admin` value is non-null; a null or missing `admin` value means the user is not an Overall Administrator. `CONFIRMED` |
 | FR-AUTHZ-06 | `GLOBAL_ALL` is an ordinary locally stored permission bundle usable by a regular user. A `GLOBAL_ALL` holder can read/create/update eligible records, approve/return plans and reports, and assign/revoke unit-scoped permissions across all units, including granting/revoking `UNIT_ALL` and individual unit permissions such as `ASSIGN_PERMISSIONS`. A `GLOBAL_ALL` holder cannot grant or revoke `GLOBAL_ALL` for any user, cannot modify their own permissions, and cannot modify SSO-derived Overall Administrator status. |
 | FR-AUTHZ-07 | A `UNIT_ALL` holder has all applicable unit-level capabilities within that unit—`READ`, `WRITE`, `APPROVE_PLANS`, `APPROVE_REPORTS`, and `ASSIGN_PERMISSIONS`—and can manage individual unit-scoped permissions, including `ASSIGN_PERMISSIONS`, within that unit. A `UNIT_ALL` holder cannot grant or revoke `UNIT_ALL` or `GLOBAL_ALL`, cannot manage permissions outside that unit, and cannot modify their own permissions. `CONFIRMED` |
 | FR-AUTHZ-08 | A user with `ASSIGN_PERMISSIONS` can manage eligible ordinary unit-scoped permissions within the assigned unit only. Whether they may grant or revoke `ASSIGN_PERMISSIONS` itself is `OPEN`. |

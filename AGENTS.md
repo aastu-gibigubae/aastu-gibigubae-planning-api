@@ -25,7 +25,7 @@ Do not load every document blindly; read the ones relevant to the task.
 
 - `openapi.yaml` is the API contract source of truth. Change it first per `docs/WORKING_AGREEMENT.md`.
 - Backend enforces all authentication and authorization; frontend checks are UX only.
-- Overall Administrator authority comes only from SSO `admin` (`sub_admin`, `admin`, `super_admin` all map to the same Overall Administrator). Never derive it from `role`. Never create local Overall Administrators.
+- Overall Administrator authority comes only from a non-null SSO `admin` value (any non-null value maps to the same Overall Administrator). Never derive it from `role`. Never create local Overall Administrators.
 - Keep the three concepts distinct: Overall Administrator (SSO-derived, not locally grantable), `GLOBAL_ALL` (ordinary local permission bundle; cannot grant/revoke `GLOBAL_ALL`), and `UNIT_ALL` (local bundle for one unit including `READ`, `WRITE`, `APPROVE_PLANS`, `APPROVE_REPORTS`, `ASSIGN_PERMISSIONS`).
 - Do not add separate permission-management or administrator-assignment tables/entities. Do not reintroduce JWT, MySQL, SQLite, or permission DENY rules.
 - Only an SSO-derived Overall Administrator can grant or revoke `GLOBAL_ALL`. No user may modify their own permissions. `GLOBAL_ALL` holders can grant/revoke `UNIT_ALL` and individual unit permissions including `ASSIGN_PERMISSIONS`, but cannot grant/revoke `GLOBAL_ALL`. `UNIT_ALL` holders cannot grant/revoke `UNIT_ALL` or `GLOBAL_ALL`. No local permission operation can change Overall Administrator status.

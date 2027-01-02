@@ -2068,7 +2068,7 @@ components:
       - id
       - ssoId
       - fullName
-      - isOverallAdministrator
+      - isAdmin
       - permissionGrants
       - isActive
       properties:
@@ -2107,20 +2107,9 @@ components:
           type:
           - string
           - 'null'
-        ssoRole:
-          type:
-          - string
-          - 'null'
-          description: SSO role such as member or student; it does not determine application administrator authority.
-        ssoAdminLevel:
-          type:
-          - string
-          - 'null'
-          description: Raw SSO admin classification. Known values sub_admin, admin, and super_admin all map to application
-            Overall Administrator.
-        isOverallAdministrator:
+        isAdmin:
           type: boolean
-          description: Server-derived from the SSO admin classification; never locally grantable.
+          description: Server-derived from the SSO admin classification; never locally grantable or editable.
         permissionGrants:
           type: array
           items:

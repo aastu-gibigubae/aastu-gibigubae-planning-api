@@ -36,17 +36,16 @@ Local `users` storage keeps only relevant fields (see [`../database/database-des
 
 ### 1.4 SSO administrative classification
 
-SSO returns two separate fields: `role` and `admin`.
+SSO returns `role` and `admin` fields. The ordinary `role` field (`member` / `student`) is ignored and not stored; only `admin` determines application administrator authority.
 
 **Confirmed mapping:**
 
-- If `admin` is `sub_admin`, `admin`, or `super_admin`, the user receives the application's **Overall Administrator** authority (`is_overall_administrator = true`).
-- All three values grant the **same** authority; there are no separate application levels for them.
-- Any other/null value means the user is not an Overall Administrator.
-- Do not derive Overall Administrator status from the ordinary `role` field (`member` / `student`).
+- If `admin` is non-null (for example `sub_admin`, `admin`, `super_admin`, or any future classification), the user receives the application's **Overall Administrator** authority (`is_admin = true`).
+- All non-null values grant the **same** authority; there are no separate application levels for them.
+- A null or missing `admin` value means the user is not an Overall Administrator.
 - The application must not create independent Overall Administrator accounts.
 
-The SSO service is the source of truth. Synchronization updates `sso_admin_level` and `is_overall_administrator`; when SSO revokes administrative classification, the local user loses Overall Administrator authority while retaining other local permissions and historical records. Unknown future `admin` values fail closed as non-administrator and retain the raw value for diagnostics.
+The SSO service is the source of truth. Synchronization updates `is_admin`; when SSO changes `admin` to null, the local user loses Overall Administrator authority while retaining other local permissions and historical records. The raw SSO `admin` value is not stored or returned; only the derived `is_admin` flag is persisted.
 
 ## 2. Application sessions
 
@@ -72,7 +71,7 @@ The model distinguishes three concepts that must never be treated as interchange
 
 #### Overall Administrator (SSO)
 
-- Identified by synchronized SSO `admin` classification: `sub_admin`, `admin`, or `super_admin`.
+- Identified by a synchronized non-null SSO `admin` value.
 - Highest authority; can access all units, manage users/permissions, grant and revoke `GLOBAL_ALL`, `UNIT_ALL`, and unit-scoped permissions, and perform administrative operations.
 - Cannot be created or revoked locally; status changes only through SSO synchronization.
 - Cannot modify their own local permissions.

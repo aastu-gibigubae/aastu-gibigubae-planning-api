@@ -9,8 +9,8 @@
 A local representation of an SSO identity. A user has:
 
 - A stable SSO identifier and locally synchronized name, phone, and department information.
-- An SSO `role` value and SSO `admin` classification.
-- Overall Administrator authority derived from SSO `admin` (`sub_admin`, `admin`, or `super_admin`).
+- An SSO `admin` classification with a derived boolean `is_admin`; SSO `role` is ignored and not stored.
+- No application role; capabilities beyond administrator status come from explicit permissions.
 - No implicit access to organizational units.
 - Explicit permissions in zero, one, or many units.
 - One or more application sessions.
@@ -25,7 +25,7 @@ One of 11 units: 10 departments plus the Gibi Gubae Secretariat office. Every pl
 
 An explicit grant that lets a user act within a unit or across the application. There are no deny rules in the MVP. The three authority concepts are distinct and must not be treated as interchangeable roles:
 
-1. **Overall Administrator** — derived from the SSO `admin` classification (`sub_admin`, `admin`, or `super_admin`); never stored as a local permission and never locally grantable.
+1. **Overall Administrator** — derived from a non-null SSO `admin` value; never stored as a local permission and never locally grantable.
 2. **`GLOBAL_ALL`** — an ordinary locally stored permission bundle; it provides almost all application capabilities, except it never permits granting or revoking `GLOBAL_ALL` itself.
 3. **`UNIT_ALL`** — a locally stored permission bundle providing all applicable capabilities within one organizational unit, including `ASSIGN_PERMISSIONS`.
 

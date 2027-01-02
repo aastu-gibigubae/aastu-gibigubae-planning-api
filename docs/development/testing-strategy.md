@@ -22,7 +22,7 @@
 - SSO sign-in success/failure mapping (mock external SSO in tests).
 - Local user creation/update and stable SSO identity mapping.
 - Session creation stores only hash, expiry/revocation validation, logout.
-- SSO `admin` mapping: `sub_admin`, `admin`, `super_admin` grant Overall Administrator authority; others do not.
+- SSO `admin` mapping: any non-null `admin` value grants Overall Administrator authority; null or missing does not.
 - Sync revokes Overall Administrator authority when SSO changes, preserves other permissions, and does not revoke on SSO outage.
 
 ### Authorization

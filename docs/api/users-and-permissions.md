@@ -4,16 +4,17 @@
 
 - `users.id` is the application's UUID primary key.
 - `users.sso_user_id` is the stable identifier supplied by SSO and is unique.
-- SSO role and SSO administrator classification are different fields.
+- The local user stores the boolean `is_admin` (API `isAdmin`), derived from the SSO `admin` classification. SSO `role` is ignored and not stored.
 - Local user profile synchronization does not create, remove, or overwrite local permission grants.
-- The API does not expose an editable application `role: admin|normal` field.
+- There is no application role field; capabilities beyond SSO-derived `isAdmin` come from local permissions.
 
 ## Three distinct authorization concepts
 
 ### Overall Administrator
 
 - Derived from SSO, not assigned through this application.
-- The known SSO `admin` values `sub_admin`, `admin`, and `super_admin` all map to the same application-level Overall Administrator authority.
+- Any non-null SSO `admin` value maps to the same application-level Overall Administrator authority; null or missing means not an administrator.
+- Exposed as `isAdmin`; not locally editable.
 - May grant or revoke any local permission, including `GLOBAL_ALL`.
 - Its authority is refreshed at login and through daily/manual SSO synchronization.
 

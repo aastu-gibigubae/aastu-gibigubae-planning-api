@@ -44,7 +44,7 @@ These items must be resolved before the affected functionality is finalized. The
 
 | ID | Question | Status |
 |---|---|---|
-| OQ-01 | SSO `admin` mapping: `CONFIRMED` that `sub_admin`, `admin`, and `super_admin` all receive the same Overall Administrator authority. | `CONFIRMED` |
+| OQ-01 | SSO `admin` mapping: any non-null `admin` value grants the same Overall Administrator authority; null or missing means not an administrator. | `CONFIRMED` |
 | OQ-02 | Can a user with `ASSIGN_PERMISSIONS` grant or revoke `ASSIGN_PERMISSIONS` for another user, or only ordinary individual unit permissions? | `OPEN` |
 | OQ-03 | Does `UNIT_ALL` automatically include `ASSIGN_PERMISSIONS`? | `CONFIRMED` — yes, along with `READ`, `WRITE`, `APPROVE_PLANS`, and `APPROVE_REPORTS`, within that unit. |
 | OQ-04 | Exact quarterly, half-year, and annual report templates and required fields. | `OPEN` — provisional report schema only. |

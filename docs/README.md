@@ -80,6 +80,7 @@ Before making changes:
 - [`development/coding-standards.md`](development/coding-standards.md) — Python, layering, and contribution conventions.
 - [`development/testing-strategy.md`](development/testing-strategy.md) — what to test and how.
 - [`development/implementation-roadmap.md`](development/implementation-roadmap.md) — required implementation order.
+- [`development/performance-backlog.md`](development/performance-backlog.md) — deferred performance optimizations.
 
 ### Decisions
 

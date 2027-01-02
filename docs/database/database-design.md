@@ -22,7 +22,7 @@ PostgreSQL 18 is the database. The schema has **13 core tables**:
 | `deletion_records` | Soft-deletion reasons and details |
 | `record_revisions` | Historical versions of modified records |
 
-Overall Administrator status is derived from synced SSO `admin` classification and stored on `users` (`is_overall_administrator`, `sso_admin_level`). `GLOBAL_ALL` and `UNIT_ALL` are ordinary local permission bundles stored in `user_permissions`; they are not administrator roles and do not create a local Overall Administrator. No separate assignment or bundle entity is needed.
+Overall Administrator status is derived from the synced SSO `admin` classification and stored on `users` as `is_admin`; the raw SSO `admin` value is not stored. SSO `role` is ignored and not stored. `GLOBAL_ALL` and `UNIT_ALL` are ordinary local permission bundles stored in `user_permissions`; they are not administrator roles and do not create a local Overall Administrator. No separate assignment or bundle entity is needed.
 
 ## 2. `users`
 
@@ -38,9 +38,7 @@ Overall Administrator status is derived from synced SSO `admin` classification a
 | `phone_number` | VARCHAR | Nullable |
 | `department_name` | VARCHAR | Nullable |
 | `sub_department_name` | VARCHAR | Nullable |
-| `sso_role` | VARCHAR | SSO role value (`member`, `student`, etc.) |
-| `sso_admin_level` | VARCHAR | Raw SSO admin classification (`sub_admin`, `admin`, `super_admin`, or null) |
-| `is_overall_administrator` | BOOLEAN | Derived from authoritative SSO `admin` classification; not locally editable |
+| `is_admin` | BOOLEAN | Derived from whether the SSO `admin` value is non-null; not locally editable |
 | `is_active` | BOOLEAN | Whether the local user is active |
 | `last_sign_in_at` | TIMESTAMPTZ | Nullable |
 | `last_sso_sync_at` | TIMESTAMPTZ | Nullable |
@@ -51,7 +49,7 @@ Rules:
 
 - `sso_user_id` is unique; each local user corresponds to one SSO identity.
 - SSO administrative classification is synchronized; local users cannot be made Overall Administrators.
-- Losing Overall Administrator status sets `is_overall_administrator` false but preserves other local permissions and history.
+- Losing Overall Administrator status sets `is_admin` false but preserves other local permissions and history.
 - Users are not hard-deleted because historical records reference them.
 
 ## 3. `organizational_units`

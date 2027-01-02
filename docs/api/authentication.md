@@ -5,7 +5,7 @@
 1. The frontend sends `studentId` and `password` to `POST /api/v1/auth/sign-in`.
 2. The backend calls the institutional SSO sign-in endpoint. The frontend never communicates directly with the SSO using the user's password.
 3. On successful SSO authentication, the backend upserts the SSO user by stable SSO user ID.
-4. The backend reads the SSO `admin` field. The known values `sub_admin`, `admin`, and `super_admin` all map to the application's **Overall Administrator** authority. SSO `role` values such as `member` or `student` do not determine administrator status.
+4. The backend reads the SSO `admin` field. Any non-null value maps to the application's **Overall Administrator** authority (`isAdmin`); null means not an administrator. SSO `role` is ignored and not stored.
 5. The backend creates a cryptographically random opaque local session token, stores only its hash in `user_sessions`, and sets the `gibigubae_session` cookie.
 6. The API returns the local user representation. It must not return the SSO access token or the raw local session token.
 
@@ -25,8 +25,7 @@
 - Run full directory synchronization daily.
 - `POST /admin/sso-sync` provides an explicit operational/manual trigger.
 - SSO synchronization updates SSO-owned profile and administrator fields, but never overwrites local permission grants.
-- When `admin` is one of `sub_admin`, `admin`, or `super_admin`, set `isOverallAdministrator = true`. When the SSO value changes to a non-admin or null value, set it to false.
-- Unknown future SSO admin values must fail closed as non-administrator until explicitly reviewed; retain the raw value for diagnostics.
+- When `admin` is non-null, set `isAdmin = true`; when it is null or missing, set it to false. The raw SSO `admin` value is not stored or returned.
 - Do not assume `GET /api/v1/users` is a complete, stable, unpaginated directory. Verify pagination and total-result behavior in the SSO contract before relying on full synchronization.
 
 ## Cookie and browser requirements

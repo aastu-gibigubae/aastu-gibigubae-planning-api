@@ -10,7 +10,7 @@ Accepted
 
 ## Context
 
-The system has 11 organizational units, users with differing responsibilities, and an external SSO that returns both a `role` (`member`, `student`) and an `admin` classification (`sub_admin`, `admin`, `super_admin`). Observed data showed administrators all had `role: student`, so ordinary role does not indicate application authority.
+The system has 11 organizational units, users with differing responsibilities, and an external SSO that returns both a `role` (`member`, `student`) and an `admin` field (`null` when not an administrator). Observed non-null values included `sub_admin`, `admin`, and `super_admin`; observed administrators all had `role: student`, so ordinary role does not indicate application authority.
 
 Requirements called for:
 
@@ -23,7 +23,7 @@ Requirements called for:
 
 ## Decision
 
-1. Overall Administrator authority is derived solely from SSO `admin`: `sub_admin`, `admin`, and `super_admin` all map to the same Overall Administrator authority (`is_overall_administrator = true`). It cannot be granted or revoked locally.
+1. Overall Administrator authority is derived solely from SSO `admin`: any non-null `admin` value maps to the same Overall Administrator authority, persisted as the boolean `is_admin = true`; null or missing means not an administrator. SSO `role` is ignored and not stored. Administrator authority cannot be granted or revoked locally.
 2. Local permissions are stored as explicit, historical grants in `user_permissions` with unit scope except `GLOBAL_ALL`; revocation records `revoked_at`/`revoked_by` and never deletes the grant row.
 3. Supported permissions: `READ`, `WRITE`, `APPROVE_PLANS`, `APPROVE_REPORTS`, `ASSIGN_PERMISSIONS`, `UNIT_ALL`, `GLOBAL_ALL`.
 4. `GLOBAL_ALL` is an ordinary locally stored permission bundle that provides almost all application capabilities across all units. A `GLOBAL_ALL` holder can read/create/update eligible records, approve/return plans and reports, manage unit-scoped permissions, and grant/revoke `UNIT_ALL` and individual unit permissions including `ASSIGN_PERMISSIONS` across all units. A `GLOBAL_ALL` holder cannot grant or revoke `GLOBAL_ALL` for any user. Only an SSO-derived Overall Administrator can grant or revoke `GLOBAL_ALL`.

@@ -32,7 +32,7 @@
 - Never hard-delete business records; soft delete with reason and actor.
 - Never let clients set approval status arbitrarily; use dedicated workflow services.
 - Never let users modify their own permissions or grant/revoke above their authority.
-- Never derive Overall Administrator status from SSO `role`; use SSO `admin`. Only SSO-derived Overall Administrators can grant/revoke `GLOBAL_ALL`; `GLOBAL_ALL` holders cannot.
+- Never derive `is_admin` from SSO `role`; use SSO `admin`. SSO `role` is not stored. Only SSO-derived administrators can grant/revoke `GLOBAL_ALL`; `GLOBAL_ALL` holders cannot.
 - Keep Overall Administrator, `GLOBAL_ALL`, and `UNIT_ALL` distinct; `GLOBAL_ALL` and `UNIT_ALL` are local permission bundles, not administrator roles.
 - Do not add separate permission-management or administrator-assignment tables/entities; store local permissions in `user_permissions`.
 - Preserve carry-over lineage and approval history append-only.

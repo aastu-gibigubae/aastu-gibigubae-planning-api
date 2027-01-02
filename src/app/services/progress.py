@@ -10,8 +10,7 @@ Implements the proposed progress method from SRS 4.11:
 
 from __future__ import annotations
 
-from typing import Iterable
-
+from collections.abc import Iterable
 
 ResultTuple = tuple[str, int | None] | None
 

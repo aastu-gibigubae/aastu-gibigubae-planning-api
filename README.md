@@ -11,10 +11,10 @@ This API is the backend for that platform. It is responsible for:
 - **Planning:** weekly, quarterly, half-year, and annual plans with their activities, budgets, and executive committee information.
 - **Reporting and evaluation:** periodic reports, completion percentages, and progress calculation, including weekly task carry-over.
 - **Approvals:** the draft → pending → approved lifecycle, with an approval history.
-- **Access control:** authentication through the university SSO, with explicit local read / read-and-write permissions per organizational unit and delegated permission management.
+- **Access control:** authentication through the university SSO, with SSO-derived Overall Administrator status, explicit local unit permissions, and the `GLOBAL_ALL` / `UNIT_ALL` permission bundles.
 - **History and accountability:** activity logs, record revisions, and soft deletion with reasons; nothing is permanently deleted.
 
-The HTTP contract lives in `openapi.yaml` and is the source of truth shared with the web frontend. Working rules are in `docs/WORKING_AGREEMENT.md`. Architecture decisions (PostgreSQL 18 and server-side session authentication) are recorded in `docs/TECHNICAL_DECISIONS.md`.
+The HTTP contract lives in `openapi.yaml` and is the source of truth shared with the web frontend. Documentation starts at `docs/README.md`: requirements, domain rules, architecture, database design, API conventions, development guides, and ADRs are split into focused documents. Working rules are in `docs/WORKING_AGREEMENT.md`; agent instructions are in `AGENTS.md`.
 
 ### Tech stack
 
@@ -34,7 +34,7 @@ src/app/
   services/     # business/integration logic (SSO, progress, etc.)
 migrations/     # Alembic migrations
 tests/          # pytest tests
-docs/           # working agreement, database design, technical decisions
+docs/           # modular documentation: requirements, domain, architecture, database, API, development, decisions
 openapi.yaml    # API contract (keep in sync with frontend)
 docker-compose.yml  # PostgreSQL 18 database service
 alembic.ini     # Alembic configuration

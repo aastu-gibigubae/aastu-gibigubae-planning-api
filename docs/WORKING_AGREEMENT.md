@@ -19,4 +19,4 @@ Branch from `main` as `feature/<name>`, open a pull request, get one review.
 
 ## Still open
 - Exact SSO response format (`app/sso.py`).
-- Report endpoints, delegation and DOCX field layouts, waiting for the report formats. They are not in the contract yet.
+- Report endpoints and DOCX field layouts, waiting for the report formats. They are not in the contract yet.
